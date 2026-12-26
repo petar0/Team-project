@@ -1,0 +1,256 @@
+{
+  "items": [
+    {
+      "title": {
+        "id": 16,
+        "imdb_id": "tt0103064",
+        "title_type": "movie",
+        "name": "Terminator 2: Judgment Day",
+        "start_year": 1991,
+        "end_year": null,
+        "runtime_minutes": 137,
+        "poster_url": null,
+        "average_rating": 8.6,
+        "vote_count": 1200000,
+        "popularity_score": 8.76,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 14,
+            "name": "Sci-Fi"
+          }
+        ]
+      },
+      "score": 1.0,
+      "reason": "Shares genres: Action, Sci-Fi",
+      "algorithm": "genre_similarity"
+    },
+    {
+      "title": {
+        "id": 6,
+        "imdb_id": "tt1375666",
+        "title_type": "movie",
+        "name": "Inception",
+        "start_year": 2010,
+        "end_year": null,
+        "runtime_minutes": 148,
+        "poster_url": null,
+        "average_rating": 8.8,
+        "vote_count": 2600000,
+        "popularity_score": 8.82,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 14,
+            "name": "Sci-Fi"
+          }
+        ]
+      },
+      "score": 0.67,
+      "reason": "Shares genres: Action, Sci-Fi",
+      "algorithm": "genre_similarity"
+    },
+    {
+      "title": {
+        "id": 23,
+        "imdb_id": "tt0944947",
+        "title_type": "series",
+        "name": "Game of Thrones",
+        "start_year": 2011,
+        "end_year": 2019,
+        "runtime_minutes": 57,
+        "poster_url": null,
+        "average_rating": 9.2,
+        "vote_count": 2400000,
+        "popularity_score": 9.03,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          }
+        ]
+      },
+      "score": 0.25,
+      "reason": "Shares genres: Action",
+      "algorithm": "genre_similarity"
+    },
+    {
+      "title": {
+        "id": 3,
+        "imdb_id": "tt0468569",
+        "title_type": "movie",
+        "name": "The Dark Knight",
+        "start_year": 2008,
+        "end_year": null,
+        "runtime_minutes": 152,
+        "poster_url": null,
+        "average_rating": 9.0,
+        "vote_count": 2900000,
+        "popularity_score": 8.93,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 5,
+            "name": "Crime"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          }
+        ]
+      },
+      "score": 0.25,
+      "reason": "Shares genres: Action",
+      "algorithm": "genre_similarity"
+    },
+    {
+      "title": {
+        "id": 7,
+        "imdb_id": "tt0816692",
+        "title_type": "movie",
+        "name": "Interstellar",
+        "start_year": 2014,
+        "end_year": null,
+        "runtime_minutes": 169,
+        "poster_url": null,
+        "average_rating": 8.7,
+        "vote_count": 2300000,
+        "popularity_score": 8.77,
+        "genres": [
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          },
+          {
+            "id": 14,
+            "name": "Sci-Fi"
+          }
+        ]
+      },
+      "score": 0.25,
+      "reason": "Shares genres: Sci-Fi",
+      "algorithm": "genre_similarity"
+    },
+    {
+      "title": {
+        "id": 14,
+        "imdb_id": "tt0076759",
+        "title_type": "movie",
+        "name": "Star Wars: Episode IV - A New Hope",
+        "start_year": 1977,
+        "end_year": null,
+        "runtime_minutes": 121,
+        "poster_url": null,
+        "average_rating": 8.6,
+        "vote_count": 1500000,
+        "popularity_score": 8.75,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 8,
+            "name": "Fantasy"
+          }
+        ]
+      },
+      "score": 0.25,
+      "reason": "Shares genres: Action",
+      "algorithm": "genre_similarity"
+    },
+    {
+      "title": {
+        "id": 15,
+        "imdb_id": "tt0088763",
+        "title_type": "movie",
+        "name": "Back to the Future",
+        "start_year": 1985,
+        "end_year": null,
+        "runtime_minutes": 116,
+        "poster_url": null,
+        "average_rating": 8.5,
+        "vote_count": 1300000,
+        "popularity_score": 8.72,
+        "genres": [
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 4,
+            "name": "Comedy"
+          },
+          {
+            "id": 14,
+            "name": "Sci-Fi"
+          }
+        ]
+      },
+      "score": 0.25,
+      "reason": "Shares genres: Sci-Fi",
+      "algorithm": "genre_similarity"
+    },
+    {
+      "title": {
+        "id": 18,
+        "imdb_id": "tt0172495",
+        "title_type": "movie",
+        "name": "Gladiator",
+        "start_year": 2000,
+        "end_year": null,
+        "runtime_minutes": 155,
+        "poster_url": null,
+        "average_rating": 8.5,
+        "vote_count": 1700000,
+        "popularity_score": 8.7,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          }
+        ]
+      },
+      "score": 0.25,
+      "reason": "Shares genres: Action",
+      "algorithm": "genre_similarity"
+    }
+  ]
+}

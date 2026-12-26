@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": 11,
+      "imdb_id": "tt0167260",
+      "title_type": "movie",
+      "name": "The Lord of the Rings: The Return of the King",
+      "start_year": 2003,
+      "end_year": null,
+      "runtime_minutes": 201,
+      "poster_url": null,
+      "average_rating": 9.0,
+      "vote_count": 2000000,
+      "popularity_score": 8.92,
+      "genres": [
+        {
+          "id": 2,
+          "name": "Adventure"
+        },
+        {
+          "id": 6,
+          "name": "Drama"
+        },
+        {
+          "id": 8,
+          "name": "Fantasy"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "imdb_id": "tt0120737",
+      "title_type": "movie",
+      "name": "The Lord of the Rings: The Fellowship of the Ring",
+      "start_year": 2001,
+      "end_year": null,
+      "runtime_minutes": 178,
+      "poster_url": null,
+      "average_rating": 8.9,
+      "vote_count": 2100000,
+      "popularity_score": 8.87,
+      "genres": [
+        {
+          "id": 2,
+          "name": "Adventure"
+        },
+        {
+          "id": 6,
+          "name": "Drama"
+        },
+        {
+          "id": 8,
+          "name": "Fantasy"
+        }
+      ]
+    }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 20,
+  "pages": 1
+}

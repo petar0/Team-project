@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-26T08:40:44.678196Z",
+      "title": {
+        "id": 12,
+        "imdb_id": "tt0245429",
+        "title_type": "movie",
+        "name": "Spirited Away",
+        "start_year": 2001,
+        "end_year": null,
+        "runtime_minutes": 124,
+        "poster_url": null,
+        "average_rating": 8.6,
+        "vote_count": 900000,
+        "popularity_score": 8.77,
+        "genres": [
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 3,
+            "name": "Animation"
+          },
+          {
+            "id": 7,
+            "name": "Family"
+          }
+        ]
+      }
+    }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20,
+  "pages": 1
+}

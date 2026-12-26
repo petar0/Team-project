@@ -1,0 +1,308 @@
+{
+  "items": [
+    {
+      "title": {
+        "id": 22,
+        "imdb_id": "tt0903747",
+        "title_type": "series",
+        "name": "Breaking Bad",
+        "start_year": 2008,
+        "end_year": 2013,
+        "runtime_minutes": 49,
+        "poster_url": null,
+        "average_rating": 9.5,
+        "vote_count": 2300000,
+        "popularity_score": 9.17,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Crime"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          },
+          {
+            "id": 15,
+            "name": "Thriller"
+          }
+        ]
+      },
+      "score": 9.17,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 1,
+        "imdb_id": "tt0111161",
+        "title_type": "movie",
+        "name": "The Shawshank Redemption",
+        "start_year": 1994,
+        "end_year": null,
+        "runtime_minutes": 142,
+        "poster_url": null,
+        "average_rating": 9.3,
+        "vote_count": 2900000,
+        "popularity_score": 9.1,
+        "genres": [
+          {
+            "id": 6,
+            "name": "Drama"
+          }
+        ]
+      },
+      "score": 9.1,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 23,
+        "imdb_id": "tt0944947",
+        "title_type": "series",
+        "name": "Game of Thrones",
+        "start_year": 2011,
+        "end_year": 2019,
+        "runtime_minutes": 57,
+        "poster_url": null,
+        "average_rating": 9.2,
+        "vote_count": 2400000,
+        "popularity_score": 9.03,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          }
+        ]
+      },
+      "score": 9.03,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 2,
+        "imdb_id": "tt0068646",
+        "title_type": "movie",
+        "name": "The Godfather",
+        "start_year": 1972,
+        "end_year": null,
+        "runtime_minutes": 175,
+        "poster_url": null,
+        "average_rating": 9.2,
+        "vote_count": 2000000,
+        "popularity_score": 9.01,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Crime"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          }
+        ]
+      },
+      "score": 9.01,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 30,
+        "imdb_id": "tt7366338",
+        "title_type": "series",
+        "name": "Chernobyl",
+        "start_year": 2019,
+        "end_year": 2019,
+        "runtime_minutes": 66,
+        "poster_url": null,
+        "average_rating": 9.3,
+        "vote_count": 900000,
+        "popularity_score": 8.97,
+        "genres": [
+          {
+            "id": 6,
+            "name": "Drama"
+          },
+          {
+            "id": 9,
+            "name": "History"
+          },
+          {
+            "id": 15,
+            "name": "Thriller"
+          }
+        ]
+      },
+      "score": 8.97,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 3,
+        "imdb_id": "tt0468569",
+        "title_type": "movie",
+        "name": "The Dark Knight",
+        "start_year": 2008,
+        "end_year": null,
+        "runtime_minutes": 152,
+        "poster_url": null,
+        "average_rating": 9.0,
+        "vote_count": 2900000,
+        "popularity_score": 8.93,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 5,
+            "name": "Crime"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          }
+        ]
+      },
+      "score": 8.93,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 11,
+        "imdb_id": "tt0167260",
+        "title_type": "movie",
+        "name": "The Lord of the Rings: The Return of the King",
+        "start_year": 2003,
+        "end_year": null,
+        "runtime_minutes": 201,
+        "poster_url": null,
+        "average_rating": 9.0,
+        "vote_count": 2000000,
+        "popularity_score": 8.92,
+        "genres": [
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          },
+          {
+            "id": 8,
+            "name": "Fantasy"
+          }
+        ]
+      },
+      "score": 8.92,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 28,
+        "imdb_id": "tt0306414",
+        "title_type": "series",
+        "name": "The Wire",
+        "start_year": 2002,
+        "end_year": 2008,
+        "runtime_minutes": 60,
+        "poster_url": null,
+        "average_rating": 9.3,
+        "vote_count": 390000,
+        "popularity_score": 8.91,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Crime"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          },
+          {
+            "id": 15,
+            "name": "Thriller"
+          }
+        ]
+      },
+      "score": 8.91,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 27,
+        "imdb_id": "tt0141842",
+        "title_type": "series",
+        "name": "The Sopranos",
+        "start_year": 1999,
+        "end_year": 2007,
+        "runtime_minutes": 55,
+        "poster_url": null,
+        "average_rating": 9.2,
+        "vote_count": 500000,
+        "popularity_score": 8.91,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Crime"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          }
+        ]
+      },
+      "score": 8.91,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    },
+    {
+      "title": {
+        "id": 29,
+        "imdb_id": "tt1475582",
+        "title_type": "series",
+        "name": "Sherlock",
+        "start_year": 2010,
+        "end_year": 2017,
+        "runtime_minutes": 90,
+        "poster_url": null,
+        "average_rating": 9.0,
+        "vote_count": 1000000,
+        "popularity_score": 8.89,
+        "genres": [
+          {
+            "id": 5,
+            "name": "Crime"
+          },
+          {
+            "id": 6,
+            "name": "Drama"
+          },
+          {
+            "id": 12,
+            "name": "Mystery"
+          }
+        ]
+      },
+      "score": 8.89,
+      "reason": "Popular in Drama",
+      "algorithm": "popularity"
+    }
+  ]
+}

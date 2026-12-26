@@ -1,0 +1,69 @@
+title_imdb_id,person_imdb_id,role,character_name,billing_order
+tt0111161,nm0001104,director,,1
+tt0111161,nm0000209,actor,Andy Dufresne,2
+tt0111161,nm0000151,actor,Ellis Boyd 'Red' Redding,3
+tt0068646,nm0000338,director,,1
+tt0068646,nm0000338,writer,,2
+tt0068646,nm0000008,actor,Don Vito Corleone,3
+tt0068646,nm0000199,actor,Michael Corleone,4
+tt0468569,nm0634240,director,,1
+tt0468569,nm0634240,writer,,2
+tt0468569,nm0000288,actor,Bruce Wayne,3
+tt0468569,nm0005132,actor,Joker,4
+tt0109830,nm0000709,director,,1
+tt0109830,nm0000158,actor,Forrest Gump,2
+tt0133093,nm0000206,actor,Neo,1
+tt0133093,nm0000401,actor,Morpheus,2
+tt1375666,nm0634240,director,,1
+tt1375666,nm0634240,writer,,2
+tt1375666,nm0000138,actor,Cobb,3
+tt0816692,nm0634240,director,,1
+tt0816692,nm0634240,writer,,2
+tt0816692,nm0000190,actor,Cooper,3
+tt0816692,nm0004266,actor,Brand,4
+tt0110912,nm0000233,director,,1
+tt0110912,nm0000233,writer,,2
+tt0110912,nm0000237,actor,Vincent Vega,3
+tt0110912,nm0000168,actor,Jules Winnfield,4
+tt0137523,nm0000399,director,,1
+tt0137523,nm0000093,actor,Tyler Durden,2
+tt0137523,nm0001570,actor,Narrator,3
+tt0120737,nm0001392,director,,1
+tt0120737,nm0000704,actor,Frodo,2
+tt0120737,nm0005212,actor,Gandalf,3
+tt0167260,nm0001392,director,,1
+tt0167260,nm0000704,actor,Frodo,2
+tt0167260,nm0005212,actor,Gandalf,3
+tt0245429,nm0594503,director,,1
+tt0245429,nm0594503,writer,,2
+tt0114709,nm0000158,actor,Woody,1
+tt0114709,nm0000741,actor,Buzz Lightyear,2
+tt0076759,nm0000184,director,,1
+tt0076759,nm0000184,writer,,2
+tt0076759,nm0000434,actor,Luke Skywalker,3
+tt0088763,nm0000709,director,,1
+tt0088763,nm0000709,writer,,2
+tt0088763,nm0000150,actor,Marty McFly,3
+tt0103064,nm0000116,director,,1
+tt0103064,nm0000116,writer,,2
+tt0103064,nm0000216,actor,The Terminator,3
+tt0102926,nm0000149,actor,Clarice Starling,1
+tt0102926,nm0000164,actor,Dr. Hannibal Lecter,2
+tt0172495,nm0000631,director,,1
+tt0172495,nm0000128,actor,Maximus,2
+tt6751668,nm0094435,director,,1
+tt6751668,nm0094435,writer,,2
+tt2582802,nm3227090,director,,1
+tt2582802,nm3227090,writer,,2
+tt2582802,nm0799777,actor,Fletcher,3
+tt0903747,nm0186505,actor,Walter White,1
+tt0903747,nm0666739,actor,Jesse Pinkman,2
+tt0944947,nm0227759,actor,Tyrion Lannister,1
+tt0108778,nm0000098,actor,Rachel Green,1
+tt0386676,nm0136797,actor,Michael Scott,1
+tt4574334,nm5611121,actor,Eleven,1
+tt0141842,nm0001254,actor,Tony Soprano,1
+tt0306414,nm0922035,actor,Detective Jimmy McNulty,1
+tt1475582,nm1212722,actor,Sherlock Holmes,1
+tt1475582,nm0293509,actor,Dr. John Watson,2
+tt7366338,nm0364813,actor,Valery Legasov,1

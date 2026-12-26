@@ -1,0 +1,9 @@
+{
+  "detail": "Some fields are not valid",
+  "errors": [
+    {
+      "field": "score",
+      "message": "Input should be less than or equal to 10"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": 5,
+  "imdb_id": "tt0133093",
+  "title_type": "movie",
+  "name": "The Matrix",
+  "start_year": 1999,
+  "end_year": null,
+  "runtime_minutes": 136,
+  "poster_url": null,
+  "average_rating": 8.7,
+  "vote_count": 2100000,
+  "popularity_score": 8.77,
+  "genres": [
+    {
+      "id": 1,
+      "name": "Action"
+    },
+    {
+      "id": 14,
+      "name": "Sci-Fi"
+    }
+  ],
+  "original_name": "The Matrix",
+  "overview": "A hacker learns that his world is a simulation and joins the fight against its makers.",
+  "external_rating": 8.7,
+  "external_votes": 2100000,
+  "movielens_id": 2571,
+  "tmdb_id": null,
+  "credits": [
+    {
+      "person": {
+        "id": 12,
+        "name": "Keanu Reeves",
+        "birth_year": 1964
+      },
+      "role": "actor",
+      "character_name": "Neo",
+      "billing_order": 1
+    },
+    {
+      "person": {
+        "id": 13,
+        "name": "Laurence Fishburne",
+        "birth_year": 1961
+      },
+      "role": "actor",
+      "character_name": "Morpheus",
+      "billing_order": 2
+    }
+  ]
+}

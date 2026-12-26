@@ -1,0 +1,46 @@
+name: movie-recommender
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Copy .env.example to .env first}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env first}
+      POSTGRES_DB: ${POSTGRES_DB:?Copy .env.example to .env first}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      # PostgreSQL 18 keeps its data one level above the path older versions used.
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      # Code changes reload the API without a rebuild.
+      - ./app:/code/app
+      - ./alembic:/code/alembic
+      - ./scripts:/code/scripts
+      - ./tests:/code/tests
+      - ./data:/code/data
+    depends_on:
+      db:
+        condition: service_healthy
+    # Migrate, load the CSV files if the database is empty, then serve.
+    command: >
+      sh -c "alembic upgrade head
+      && python -m scripts.import_csv --if-empty
+      && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app"
+
+volumes:
+  db_data:

@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "added_at": "2026-12-26T08:40:44.655250Z",
+      "title": {
+        "id": 30,
+        "imdb_id": "tt7366338",
+        "title_type": "series",
+        "name": "Chernobyl",
+        "start_year": 2019,
+        "end_year": 2019,
+        "runtime_minutes": 66,
+        "poster_url": null,
+        "average_rating": 9.3,
+        "vote_count": 900000,
+        "popularity_score": 8.97,
+        "genres": [
+          {
+            "id": 6,
+            "name": "Drama"
+          },
+          {
+            "id": 9,
+            "name": "History"
+          },
+          {
+            "id": 15,
+            "name": "Thriller"
+          }
+        ]
+      }
+    },
+    {
+      "added_at": "2026-12-26T08:40:44.642507Z",
+      "title": {
+        "id": 6,
+        "imdb_id": "tt1375666",
+        "title_type": "movie",
+        "name": "Inception",
+        "start_year": 2010,
+        "end_year": null,
+        "runtime_minutes": 148,
+        "poster_url": null,
+        "average_rating": 8.8,
+        "vote_count": 2600000,
+        "popularity_score": 8.82,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 2,
+            "name": "Adventure"
+          },
+          {
+            "id": 14,
+            "name": "Sci-Fi"
+          }
+        ]
+      }
+    }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 20,
+  "pages": 1
+}

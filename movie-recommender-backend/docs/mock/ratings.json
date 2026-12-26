@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "score": 7,
+      "created_at": "2026-12-26T08:40:44.616406Z",
+      "updated_at": "2026-12-26T08:40:44.616406Z",
+      "title": {
+        "id": 24,
+        "imdb_id": "tt0108778",
+        "title_type": "series",
+        "name": "Friends",
+        "start_year": 1994,
+        "end_year": 2004,
+        "runtime_minutes": 22,
+        "poster_url": null,
+        "average_rating": 8.9,
+        "vote_count": 1100001,
+        "popularity_score": 8.86,
+        "genres": [
+          {
+            "id": 4,
+            "name": "Comedy"
+          },
+          {
+            "id": 13,
+            "name": "Romance"
+          }
+        ]
+      }
+    },
+    {
+      "score": 9,
+      "created_at": "2026-12-26T08:40:44.594361Z",
+      "updated_at": "2026-12-26T08:40:44.594361Z",
+      "title": {
+        "id": 5,
+        "imdb_id": "tt0133093",
+        "title_type": "movie",
+        "name": "The Matrix",
+        "start_year": 1999,
+        "end_year": null,
+        "runtime_minutes": 136,
+        "poster_url": null,
+        "average_rating": 8.7,
+        "vote_count": 2100001,
+        "popularity_score": 8.77,
+        "genres": [
+          {
+            "id": 1,
+            "name": "Action"
+          },
+          {
+            "id": 14,
+            "name": "Sci-Fi"
+          }
+        ]
+      }
+    }
+  ],
+  "total": 2,
+  "page": 1,
+  "page_size": 20,
+  "pages": 1
+}

@@ -67,17 +67,33 @@ await api.get("/titles", {
 
 ## For data science (Member 3)
 
-**Data.** Put the files described in [docs/csv_format.md](docs/csv_format.md) into `data/real/` and run:
+**Real data.** 15,065 movies and series from IMDb and 100,759 ratings from MovieLens. The first command downloads 1.44 GB, the second one keeps all accounts and what they saved:
 
 ```powershell
-docker compose exec api python -m scripts.import_csv --dir data/real
+docker compose exec api python -m scripts.prepare_dataset
+docker compose exec api python -m scripts.import_csv --dir data/real --replace-external-ratings
+docker compose exec api python -m scripts.report_dataset
 ```
 
-The sample titles stay in the database. To start with real data only, set `IMPORT_DIR=data/real` in `.env`, then run `docker compose down -v` and `docker compose up`. This deletes all local accounts and ratings.
+Make a backup before the import. [docs/DATASET_TECHNICAL_REPORT.md](docs/DATASET_TECHNICAL_REPORT.md#importing-it-safely) has the commands, the sources, all decisions and what the licences allow. Git ignores `data/raw/` and `data/real/`, because the datasets must not be passed on. The last command writes a quality report with charts to `data/dataset_report/`.
 
-`data/real/` is ignored by Git, because the IMDb and MovieLens datasets have their own licences.
+> Information courtesy of IMDb (https://www.imdb.com). Used with permission. For personal and non-commercial use only: this data must not be used for a public website.
 
-**Algorithms.** Write a class with two methods, as defined in [app/recommenders/base.py](app/recommenders/base.py). [example.py](app/recommenders/example.py) is a small working one.
+Any other files in the format of [docs/csv_format.md](docs/csv_format.md) can be imported in the same way.
+
+**Content-based filtering** is ready and switched on in `.env.example`. It compares genres, descriptions, people, type and year with TF-IDF and cosine similarity. It notices changes of the catalogue by itself. [docs/CONTENT_BASED_TECHNICAL_REPORT.md](docs/CONTENT_BASED_TECHNICAL_REPORT.md) explains the algorithm. In a `.env` from before, set `RECOMMENDER=app.recommenders.content_based:ContentBasedRecommender` and run `docker compose up --build`.
+
+**Evaluation.** This compares the algorithms on the MovieLens ratings and writes tables, charts and the split to `data/evaluation/`:
+
+```powershell
+docker compose exec api python -m scripts.evaluate_recommenders
+```
+
+[docs/RECOMMENDATION_EVALUATION_REPORT.md](docs/RECOMMENDATION_EVALUATION_REPORT.md) has the results, what they mean, and [how to add collaborative filtering](docs/RECOMMENDATION_EVALUATION_REPORT.md#adding-collaborative-filtering). In short: popularity finds more hidden favourites, and content-based filtering shows 30 times more of the catalogue and is better at telling the taste of a person.
+
+`scripts.benchmark_content_based` measures speed and memory with up to 50,000 invented titles. It needs no data.
+
+**More algorithms.** Write a class with two methods, as defined in [app/recommenders/base.py](app/recommenders/base.py). [example.py](app/recommenders/example.py) is a small working one.
 
 ```python
 class HybridRecommender:
@@ -91,7 +107,7 @@ class HybridRecommender:
 3. Set `RECOMMENDER=app.recommenders.hybrid:HybridRecommender` in `.env`.
 4. Run `docker compose up --build` and check `/health`, which shows the active algorithm.
 
-`load_training_ratings()` in `app/recommenders/training_data.py` returns MovieLens ratings together with the ratings of our users.
+`load_training_ratings()` in `app/recommenders/training_data.py` returns MovieLens ratings together with the ratings of our users. Use it for the app and not for the evaluation, because it includes the hidden ratings.
 
 The API removes titles the user already rated or marked as favourite. If the algorithm fails or returns too little, popular titles fill the answer.
 
@@ -143,7 +159,7 @@ Import `postman/movie-recommender.postman_collection.json` and run the folders f
 | `app/core` | Settings, database, security, errors |
 | `app/recommenders` | Interface for the recommendation algorithms |
 | `alembic/versions` | Database migrations |
-| `scripts` | CSV import and administrator creation |
+| `scripts` | Dataset, CSV import, administrator creation, evaluation and benchmark |
 | `tests` | Automatic tests |
 
 ### Popularity

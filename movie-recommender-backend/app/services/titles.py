@@ -55,8 +55,9 @@ def _apply_sort(query: Select, filters: TitleQuery, default: Any = None) -> Sele
         order = SortOrder.ASC if sort_by == SortBy.NAME else SortOrder.DESC
     order = filters.order or order
     column = column.asc() if order == SortOrder.ASC else column.desc()
+    # Several titles can have the same name or year, then the more popular one comes first.
     # The id makes the order stable, so no title repeats on two pages.
-    return query.order_by(column.nulls_last(), Title.id)
+    return query.order_by(column.nulls_last(), Title.popularity_score.desc(), Title.id)
 
 
 def list_titles(db: Session, filters: TitleQuery) -> dict[str, Any]:

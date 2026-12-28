@@ -3,6 +3,8 @@
     python -m scripts.import_csv                    # folder from IMPORT_DIR
     python -m scripts.import_csv --dir data/real
     python -m scripts.import_csv --if-empty         # only when there are no titles yet
+    python -m scripts.import_csv --dir data/real --replace-external-ratings
+                                                    # also removes older MovieLens ratings
 
 The whole import is one transaction. If any row is wrong, nothing is saved and
 the file and line number are printed. The format is described in docs/csv_format.md.
@@ -18,7 +20,7 @@ from pathlib import Path
 from typing import Annotated, Any
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, ValidationError
-from sqlalchemy import Table, delete, func, select
+from sqlalchemy import Table, delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -152,7 +154,20 @@ def load_ids(db: Session, model: type[Title] | type[Person]) -> dict[str, int]:
     return {imdb_id: row_id for imdb_id, row_id in db.execute(select(model.imdb_id, model.id))}
 
 
+def free_moved_movielens_ids(db: Session, rows: list[TitleRow]) -> None:
+    """A MovieLens id is unique. If the file gives it to another title than before, the
+    old title has to lose it first, otherwise the database refuses the import."""
+    owner = {row.movielens_id: row.imdb_id for row in rows if row.movielens_id is not None}
+    stored = db.execute(
+        select(Title.imdb_id, Title.movielens_id).where(Title.movielens_id.is_not(None))
+    )
+    moved = [imdb_id for imdb_id, number in stored if owner.get(number, imdb_id) != imdb_id]
+    for batch in batched(moved, BATCH_SIZE, strict=False):
+        db.execute(update(Title).where(Title.imdb_id.in_(batch)).values(movielens_id=None))
+
+
 def import_titles(db: Session, rows: list[TitleRow]) -> None:
+    free_moved_movielens_ids(db, rows)
     upsert(
         db,
         Title.__table__,
@@ -194,8 +209,15 @@ def import_title_persons(db: Session, rows: list[TitlePersonRow], skipped: Count
     upsert(db, TitlePerson.__table__, links, key=("title_id", "person_id", "role"))
 
 
-def import_external_ratings(db: Session, rows: list[ExternalRatingRow], skipped: Counter) -> None:
+def import_external_ratings(
+    db: Session, rows: list[ExternalRatingRow], skipped: Counter, replace: bool
+) -> None:
     title_ids = load_ids(db, Title)
+    if replace:
+        # Only the sources in the file, for example "movielens". Ratings, lists and accounts
+        # of our own users are in other tables and are never touched here.
+        sources = {row.source for row in rows}
+        db.execute(delete(ExternalRating).where(ExternalRating.source.in_(sources)))
 
     def known_rows() -> Iterator[dict[str, Any]]:
         for row in rows:
@@ -209,8 +231,12 @@ def import_external_ratings(db: Session, rows: list[ExternalRatingRow], skipped:
     upsert(db, ExternalRating.__table__, known_rows(), key=key)
 
 
-def run_import(db: Session, folder: Path) -> Counter:
-    """Import all files of a folder and return the number of skipped rows per file."""
+def run_import(db: Session, folder: Path, replace_external_ratings: bool = False) -> Counter:
+    """Import all files of a folder and return the number of skipped rows per file.
+
+    With replace_external_ratings, older ratings of the same source disappear. This is
+    how the random ratings of the sample make room for the real ones.
+    """
     if not (folder / "titles.csv").is_file():
         raise ImportFailed(f"{folder / 'titles.csv'} does not exist")
 
@@ -237,7 +263,7 @@ def run_import(db: Session, folder: Path) -> Counter:
         import_titles(db, titles)
         upsert(db, Person.__table__, (row.model_dump() for row in persons), key=("imdb_id",))
         import_title_persons(db, credits, skipped)
-        import_external_ratings(db, ratings, skipped)
+        import_external_ratings(db, ratings, skipped, replace_external_ratings)
         refresh_popularity(db)
         db.commit()
     except IntegrityError as exc:
@@ -250,6 +276,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Import titles, persons and ratings from CSV")
     parser.add_argument("--dir", type=Path, default=get_settings().import_dir)
     parser.add_argument("--if-empty", action="store_true", help="do nothing if titles exist")
+    parser.add_argument(
+        "--replace-external-ratings",
+        action="store_true",
+        help="remove older ratings of the same source, such as those of the sample",
+    )
     args = parser.parse_args()
 
     with SessionLocal() as db:
@@ -257,7 +288,7 @@ def main() -> int:
             print("The database already has titles, import skipped")
             return 0
         try:
-            skipped = run_import(db, args.dir)
+            skipped = run_import(db, args.dir, args.replace_external_ratings)
         except ImportFailed as exc:
             print(f"Import failed, nothing was saved.\n{exc}", file=sys.stderr)
             return 1

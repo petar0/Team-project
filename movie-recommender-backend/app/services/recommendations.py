@@ -79,9 +79,16 @@ def _run_algorithm(
         .options(selectinload(Title.genres))
         .where(Title.imdb_id.in_(results), Title.id.not_in(exclude))
     )
+    found = {title.imdb_id: title for title in titles}
     name = type(recommender).__name__
-    items = [_item(title, *results[title.imdb_id], name) for title in titles]
-    return sorted(items, key=lambda item: item.score, reverse=True)[:limit]
+    # Sort by the exact score: the one in the answer is rounded, so close results would
+    # be shuffled. Equal scores keep the order of the algorithm (results is reversed).
+    ranked = sorted(reversed(results.items()), key=lambda item: item[1][0], reverse=True)
+    return [
+        _item(found[imdb_id], score, reason, name)
+        for imdb_id, (score, reason) in ranked
+        if imdb_id in found
+    ][:limit]
 
 
 def recommend_for_user(db: Session, user: User, limit: int) -> list[RecommendationOut]:

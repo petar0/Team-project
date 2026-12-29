@@ -88,6 +88,19 @@ def test_broken_algorithm_falls_back(client, titles, monkeypatch):
     assert response.json()["items"][0]["algorithm"] == "genre_similarity"
 
 
+def test_close_scores_keep_the_order_of_the_algorithm(client, user, titles, monkeypatch):
+    # All four are 0.11 in the answer, where scores have two decimals.
+    scores = {"tt0000004": 0.114, "tt0000002": 0.112, "tt0000003": 0.112, "tt0000001": 0.108}
+
+    class CloseScores:
+        def recommend_for_user(self, profile, limit):
+            return [Recommendation(imdb_id, score, "") for imdb_id, score in scores.items()]
+
+    monkeypatch.setattr(recommendations, "get_recommender", CloseScores)
+    response = client.get("/recommendations", params={"limit": 4}, headers=user)
+    assert [item["title"]["imdb_id"] for item in response.json()["items"]] == list(scores)
+
+
 def test_algorithm_is_loaded_from_settings(monkeypatch):
     settings = get_settings()
     try:

@@ -55,6 +55,19 @@ def test_search_ignores_case_and_combines_with_filters(client, titles):
     assert "Funny Show" not in found and "Famous Drama" in found
 
 
+def test_search_shows_the_popular_one_of_equal_names_first(client, db, titles):
+    """As with Titanic from 1953 and Titanic from 1997."""
+    titles["weak"].name = titles["famous"].name = "Same Name"
+    db.commit()
+    found = client.get("/titles/search", params={"q": "same name"}).json()["items"]
+    assert [item["id"] for item in found] == [titles["famous"].id, titles["weak"].id]
+    # Also when the more popular title was added later.
+    titles["weak"].popularity_score = 9.9
+    db.commit()
+    found = client.get("/titles/search", params={"q": "same name"}).json()["items"]
+    assert found[0]["id"] == titles["weak"].id
+
+
 def test_search_treats_percent_as_text(client, titles):
     assert names(client.get("/titles/search", params={"q": "%"})) == ["Space 100%"]
 

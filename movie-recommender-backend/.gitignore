@@ -11,3 +11,14 @@ venv/
 # Real datasets have their own licences, so they stay off GitHub
 data/real/*
 !data/real/.gitkeep
+
+# Downloads of the original datasets
+data/raw/
+
+# Backups of the database, with the accounts in it
+data/backup/
+
+# Written by the scripts: evaluation, weights, dataset report and benchmark
+data/evaluation/
+data/dataset_report/
+data/benchmark/

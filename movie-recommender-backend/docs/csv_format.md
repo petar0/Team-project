@@ -1,6 +1,6 @@
 # CSV format
 
-This is the contract between the data work (Member 3) and the database import. `data/sample/` holds a small working example of every file.
+This is the contract between the data work (Member 3) and the database import. `data/sample/` holds a small working example of every file, and `scripts/prepare_dataset.py` makes the real ones, see [DATASET_TECHNICAL_REPORT.md](DATASET_TECHNICAL_REPORT.md).
 
 ## General rules
 
@@ -31,7 +31,7 @@ One row for each movie or series. Key: `imdb_id`.
 | `overview` | text | no | up to 5000 characters |
 | `poster_url` | text | no | starts with `http://` or `https://` |
 
-Suggested mapping from IMDb `titleType`: `movie` and `tvMovie` become `movie`; `tvSeries` and `tvMiniSeries` become `series`; leave the rest out.
+Mapping from IMDb `titleType`: `movie` and `tvMovie` become `movie`; `tvSeries` and `tvMiniSeries` become `series`; the rest is left out, except when MovieLens users rated it as a movie.
 
 ## persons.csv
 
@@ -80,6 +80,8 @@ docker compose exec api python -m scripts.import_csv --dir data/real
 - Every row is checked first. If a value is wrong, the file, line and column are printed and **nothing** is saved.
 - An existing key is updated, a new key is inserted, so repeating the import creates no duplicates.
 - Genres and cast of the titles in the files are replaced by what the files say.
+- With `--replace-external-ratings`, all stored ratings from the sources in `external_ratings.csv` are deleted first, for example the random ones of the sample. Ratings of the users of the app are never touched.
+- A `movielens_id` that is stored at another title moves to the title in the file.
 - An empty `overview`, `poster_url`, `movielens_id` or `tmdb_id` does not erase a value that is already stored.
 - Titles missing from a new file stay in the database, because users may have rated them.
 - Rows of `title_persons.csv` and `external_ratings.csv` that point to an unknown title or person are skipped and counted.
